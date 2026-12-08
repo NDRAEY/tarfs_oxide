@@ -288,4 +288,3 @@ impl TarFS {
             .map(|v| String::from_utf8_lossy(&v).into_owned())
     }
 }
-

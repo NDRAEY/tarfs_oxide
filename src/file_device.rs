@@ -1,5 +1,11 @@
-use no_std_io::{self, io::{Error, ErrorKind, Result}};
-use std::{fs::File, io::{Read, Seek, SeekFrom}};
+use no_std_io::{
+    self,
+    io::{Error, ErrorKind, Result},
+};
+use std::{
+    fs::File,
+    io::{Read, Seek, SeekFrom},
+};
 
 pub struct FileDevice(pub File);
 
@@ -20,7 +26,9 @@ impl no_std_io::io::Seek for FileDevice {
             no_std_io::io::SeekFrom::Current(pos) => SeekFrom::Current(pos),
         };
 
-        self.0.seek(pos).map_err(|_| Error::new(ErrorKind::Other, "Unknown error"))
+        self.0
+            .seek(pos)
+            .map_err(|_| Error::new(ErrorKind::Other, "Unknown error"))
     }
 }
 

@@ -2,7 +2,7 @@ use no_std_io::io::{self, SeekFrom};
 use zerocopy::FromZeros;
 use zerocopy::IntoBytes;
 
-use crate::{Entity, MAGIC, RawEntity, TarFS};
+use crate::{Entity, RawEntity, TarFS, MAGIC};
 
 use alloc::string::String;
 use alloc::string::ToString;
@@ -14,10 +14,7 @@ pub struct EntryIter<'fs> {
 
 impl<'fs> EntryIter<'fs> {
     pub fn new(fs: &'fs mut TarFS) -> Self {
-        Self {
-            fs,
-            position: 0
-        }
+        Self { fs, position: 0 }
     }
 }
 
@@ -63,7 +60,7 @@ impl Iterator for EntryIter<'_> {
 }
 
 pub struct EntityIter<'fs> {
-    entries_iter: EntryIter<'fs>
+    entries_iter: EntryIter<'fs>,
 }
 
 impl<'fs> EntityIter<'fs> {
@@ -82,7 +79,7 @@ impl Iterator for EntityIter<'_> {
 
         let (position, i) = match entry {
             Err(e) => return Some(Err(e)),
-            Ok(x) => x
+            Ok(x) => x,
         };
 
         let name = String::from_utf8_lossy(&i.name)

@@ -6,8 +6,8 @@ fn main() {
         Some(f) => f,
         None => {
             eprintln!("Please provide the name of a file.");
-            std::process::exit(1);    
-        },
+            std::process::exit(1);
+        }
     };
 
     let fs = TarFS::from_device(FileDevice(File::open(filename).unwrap()));
@@ -20,10 +20,10 @@ fn main() {
     let mut fs = fs.unwrap();
 
     let ents = fs.list();
-    
+
     for i in ents {
         let i = i.unwrap();
-        
+
         println!("{:40} - {:12} bytes", &i.name, i.size);
     }
 }
