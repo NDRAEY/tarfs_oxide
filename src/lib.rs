@@ -144,7 +144,7 @@ impl TarFS {
                 return Err(io::Error::new(
                     io::ErrorKind::NotFound,
                     "Directory not found",
-                ))
+                ));
             }
         };
 
@@ -191,7 +191,7 @@ impl TarFS {
                 return Err(io::Error::new(
                     io::ErrorKind::NotFound,
                     "Directory not found",
-                ))
+                ));
             }
         };
 
@@ -206,11 +206,7 @@ impl TarFS {
                     let remaining = entry.name[pathlen..].trim_end_matches('/');
                     let slash_count = remaining.chars().filter(|&c| c == '/').count();
 
-                    if slash_count == 0 {
-                        Some(entry)
-                    } else {
-                        None
-                    }
+                    if slash_count == 0 { Some(entry) } else { None }
                 } else {
                     None
                 }
@@ -275,12 +271,8 @@ impl TarFS {
 
         let mut output = vec![0u8; entity.size];
 
-        let result = self.read_file_by_entity(&entity, 0, &mut output);
-
-        match result {
-            Ok(_) => Ok(output),
-            Err(e) => Err(e),
-        }
+        self.read_file_by_entity(&entity, 0, &mut output)
+            .map(|_| output)
     }
 
     pub fn read_to_string(&mut self, path: &str) -> io::Result<String> {
