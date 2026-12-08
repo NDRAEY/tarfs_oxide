@@ -1,7 +1,7 @@
 [package]
 name = "tarfs"
 version = "0.2.8"
-edition = "2021"
+edition = "2024"
 authors = ["NDRAEY <pikachu_andrey@vk.com>"]
 license = "MIT"
 description = "Tar reading library, designed for using in embedded systems"
@@ -16,4 +16,4 @@ builtin_devices = []
 
 [dependencies]
 no_std_io = { version = "0.6.0", features = ["alloc"] }
-zerocopy = { version = "0.8.37", features = ["derive"] }
+zerocopy = { version = "0.8.66", features = ["derive"] }

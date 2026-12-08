@@ -136,7 +136,7 @@ impl TarFS {
 
                 entry._type == Type::Dir && cleaned_name == cleaned_path
             })
-            .and_then(|x| x.map(|a| a.name.clone()).ok());
+            .and_then(|x| x.map(|a| a.name).ok());
 
         let directory_full_name = match directory_full_name {
             Some(x) => x,
@@ -154,7 +154,7 @@ impl TarFS {
                 let entry = entry.unwrap();
 
                 if entry.name.starts_with(&directory_full_name) {
-                    Some(entry.clone())
+                    Some(entry)
                 } else {
                     None
                 }
@@ -207,7 +207,7 @@ impl TarFS {
                     let slash_count = remaining.chars().filter(|&c| c == '/').count();
 
                     if slash_count == 0 {
-                        Some(entry.clone())
+                        Some(entry)
                     } else {
                         None
                     }
