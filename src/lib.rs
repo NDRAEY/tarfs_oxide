@@ -126,7 +126,7 @@ impl TarFS {
     pub fn list_by_path(&mut self, path: &str) -> io::Result<Vec<Entity>> {
         let mut entities = self.list();
         // Remove trailing slashes
-        let cleaned_path = path.trim_end_matches('/').to_string();
+        let cleaned_path = path.trim_end_matches('/');
 
         // Find directories (will always return zero or one element in Vec)
         let directory_full_name = entities
