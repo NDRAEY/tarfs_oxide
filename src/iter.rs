@@ -46,7 +46,7 @@ impl Iterator for EntryIter<'_> {
         let mut size = usize::from_str_radix(size_str, 8).unwrap();
 
         // File content always aligned by 512 bytes
-        if size % 512 != 0 {
+        if !size.is_multiple_of(512) {
             size += 512 - (size % 512);
         }
 
