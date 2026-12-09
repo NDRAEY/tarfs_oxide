@@ -1,6 +1,6 @@
 [package]
 name = "tarfs"
-version = "0.2.8"
+version = "0.2.9"
 edition = "2024"
 authors = ["NDRAEY <pikachu_andrey@vk.com>"]
 license = "MIT"
